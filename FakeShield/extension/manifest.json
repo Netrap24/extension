@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "FakeShield - Real-Time Deepfake Protection",
+  "version": "1.0.0",
+  "description": "Real-time deepfake detection for live video calls using facial landmark analysis, visual texture analysis, temporal consistency, and ML model inference.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "detection/face-detector.js",
+        "detection/landmark-analysis.js",
+        "detection/texture-analysis.js",
+        "detection/temporal-analysis.js",
+        "detection/model-interface.js",
+        "detection/risk-engine.js",
+        "detection/performance-monitor.js",
+        "settings.js",
+        "platform-adapters/generic.js",
+        "platform-adapters/google-meet.js",
+        "platform-adapters/zoom.js",
+        "platform-adapters/teams.js",
+        "detector.js",
+        "overlay.js",
+        "audio-alert.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["models/*", "icons/*", "assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-08-11T16:19:11Z",
+  "totalRealSamples": 500,
+  "falsePositives": 0,
+  "falsePositiveRatePercent": "0.00%",
+  "measuredFPS": 104.1,
+  "averageLatencyMs": 9.6,
+  "maxLatencyMs": 15.0
+}

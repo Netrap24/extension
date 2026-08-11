@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FakeShield Deepfake Protection</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🛡️</div>
+        <div>
+          <h1>FakeShield</h1>
+          <p class="subtitle">Real-Time Deepfake Protection</p>
+        </div>
+      </div>
+      <div id="status-badge" class="badge active">ACTIVE</div>
+    </header>
+
+    <!-- Main Live Risk Dashboard -->
+    <section class="card risk-card">
+      <div class="card-header">
+        <h2>Live Stream Assessment</h2>
+        <span id="model-status-badge" class="badge warning">ML MODEL: NOT LOADED</span>
+      </div>
+
+      <div class="score-display">
+        <div class="score-main">
+          <span id="risk-score-value">0</span><span class="unit">%</span>
+        </div>
+        <div class="score-label">
+          <span id="risk-level-label">LOW RISK</span>
+          <span class="sub-label">Authenticity: <strong id="authentic-confidence-value">100%</strong></span>
+        </div>
+      </div>
+
+      <!-- Risk Meter Bar -->
+      <div class="meter-container">
+        <div id="risk-meter-fill" class="meter-fill low" style="width: 0%;"></div>
+      </div>
+
+      <!-- Real Technical Metrics Grid -->
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <span class="metric-value" id="metric-fps">0</span>
+          <span class="metric-label">Analysis FPS</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value" id="metric-latency">0ms</span>
+          <span class="metric-label">Avg Latency</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value" id="metric-adapter">Scanning...</span>
+          <span class="metric-label">Platform Adapter</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Settings & Controls -->
+    <section class="card settings-card">
+      <h2>Shield Controls</h2>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="toggle-protection">Real-Time Protection</label>
+          <p>Scan active video streams for manipulation</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-protection" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="toggle-overlay">Visual Video Overlay</label>
+          <p>Display real-time badge on video streams</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-overlay" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="toggle-audio">Audio Alerts</label>
+          <p>Synthesize warning tones on HIGH risk</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-audio" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="select-sensitivity">Heuristic Sensitivity</label>
+        </div>
+        <select id="select-sensitivity" class="select-input">
+          <option value="LOW">Low (Fewer alerts)</option>
+          <option value="BALANCED" selected>Balanced (Recommended)</option>
+          <option value="HIGH">High (Maximum scrutiny)</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="select-fps">Target Processing Rate</label>
+        </div>
+        <select id="select-fps" class="select-input">
+          <option value="10">10 FPS (Low CPU)</option>
+          <option value="15">15 FPS</option>
+          <option value="20" selected>20 FPS (Recommended)</option>
+          <option value="30">30 FPS (High Performance)</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="toggle-metrics">Show Technical Metrics</label>
+          <p>Display live FPS and latency in overlay</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-metrics" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>FakeShield v1.0.0 · Local On-Device Processing</p>
+    </footer>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
